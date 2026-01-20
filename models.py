@@ -11,7 +11,9 @@ class User(Base):
     
     id:Mapped[int] = mapped_column(primary_key=True)
     fullname:Mapped[str] = mapped_column(String(100))
-    address:Mapped[str] = mapped_column(String(155))
+    username:Mapped[str] = mapped_column(String(100),unique=True)
+    password:Mapped[str] = mapped_column(String(400))
+    address:Mapped[str] = mapped_column(String(155),nullable=True)
     email:Mapped[str] = mapped_column(String(100),unique=True)
     birth_date:Mapped[date] = mapped_column(Date,nullable=True)
     
@@ -83,37 +85,37 @@ class Product(Base):
     
     
     
-class Student(Base):
+# class Student(Base):
     
-    __tablename__ = 'student'
+#     __tablename__ = 'student'
     
-    id:Mapped[int] = mapped_column(primary_key=True)
-    fullname:Mapped[str] = mapped_column(String(100))
-    birth_date:Mapped[date] = mapped_column(Date,nullable=True)
+#     id:Mapped[int] = mapped_column(primary_key=True)
+#     fullname:Mapped[str] = mapped_column(String(100))
+#     birth_date:Mapped[date] = mapped_column(Date,nullable=True)
     
-    courses:Mapped['Student_Course'] = relationship(back_populates='student')
+#     courses:Mapped['Student_Course'] = relationship(back_populates='student')
     
-class Course(Base):
+# class Course(Base):
     
-    __tablename__ = 'course'
+#     __tablename__ = 'course'
     
-    id:Mapped[int] = mapped_column(primary_key=True)
-    name:Mapped[str] = mapped_column(String(100))
-    price:Mapped[int] = mapped_column(DECIMAL(10, 2))
+#     id:Mapped[int] = mapped_column(primary_key=True)
+#     name:Mapped[str] = mapped_column(String(100))
+#     price:Mapped[int] = mapped_column(DECIMAL(10, 2))
     
-    students:Mapped['Student_Course'] = relationship(back_populates='course')
+#     students:Mapped['Student_Course'] = relationship(back_populates='course')
     
     
-class Student_Course(Base):
+# class Student_Course(Base):
     
-    __tablename__ = "student_course"
+#     __tablename__ = "student_course"
     
-    id:Mapped[int] = mapped_column(primary_key=True)
-    student_id:Mapped[int] = mapped_column(ForeignKey('student.id'),primary_key=True)
-    course_id:Mapped[int] = mapped_column(ForeignKey('course.id'),primary_key=True)
+#     id:Mapped[int] = mapped_column(primary_key=True)
+#     student_id:Mapped[int] = mapped_column(ForeignKey('student.id'),primary_key=True)
+#     course_id:Mapped[int] = mapped_column(ForeignKey('course.id'),primary_key=True)
 
-    student:Mapped['Student'] = relationship(back_populates='courses')
-    course:Mapped['Course'] = relationship(back_populates='student')
+#     student:Mapped['Student'] = relationship(back_populates='courses')
+#     course:Mapped['Course'] = relationship(back_populates='student')
 
 
     
